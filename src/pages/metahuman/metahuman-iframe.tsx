@@ -36,7 +36,7 @@ const MetaHumanIframePage = () => {
         )}
       </div>
 
-      <div className="relative h-[calc(100svh-14rem)] min-h-[560px] overflow-hidden rounded-xl border bg-muted">
+      <div className="relative h-[calc(100svh-14rem)] min-h-140 overflow-hidden rounded-xl border bg-muted">
         <div ref={containerRef} className="size-full" />
 
         {status === "mounting" && (
