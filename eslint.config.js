@@ -18,6 +18,13 @@ export default defineConfig([
     languageOptions: {
       globals: globals.browser,
     },
+    rules: {
+      // All backend calls go through the SDK (src/config/sso.config.ts).
+      'no-restricted-globals': ['error', { name: 'fetch', message: 'Use the SSO SDK instead.' }],
+      'no-restricted-properties': ['error', { object: 'window', property: 'fetch', message: 'Use the SSO SDK instead.' }],
+      'no-restricted-imports': ['error', { paths: [{ name: 'axios', message: 'Use the SSO SDK instead.' }] }],
+      'no-restricted-syntax': ['error', { selector: "NewExpression[callee.name='XMLHttpRequest']", message: 'Use the SSO SDK instead.' }],
+    },
   },
   {
     files: ['src/components/ui/**'],
