@@ -1,0 +1,56 @@
+import { useEffect, useState } from "react";
+import type { Skull, UserPhoto } from "@alliumcloud/avatar-sso-internal";
+import sso from "@/config/sso.config";
+import { toastError } from "@/lib/errors";
+
+const fetchPhotos = async () => (await sso.photoGetAll()).data;
+const fetchEditableSkulls = async () => (await sso.skullGetAll()).filter((s) => s.editable);
+
+/** The user's source photos and saved (editable) MetaHuman heads. */
+export const useMetaHumanLibrary = () => {
+  const [photos, setPhotos] = useState<UserPhoto[]>([]);
+  const [skulls, setSkulls] = useState<Skull[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [uploading, setUploading] = useState(false);
+
+  useEffect(() => {
+    Promise.all([fetchPhotos(), fetchEditableSkulls()])
+      .then(([p, s]) => {
+        setPhotos(p);
+        setSkulls(s);
+      })
+      .catch(toastError)
+      .finally(() => setLoading(false));
+  }, []);
+
+  const uploadPhotos = async (files: File[]) => {
+    setUploading(true);
+    try {
+      for (const file of files) await sso.photoUpload(file);
+      setPhotos(await fetchPhotos());
+    } catch (error) {
+      toastError(error);
+    } finally {
+      setUploading(false);
+    }
+  };
+
+  const deletePhoto = async (id: string) => {
+    try {
+      await sso.photoDelete(id);
+      setPhotos((prev) => prev.filter((p) => p.id !== id));
+    } catch (error) {
+      toastError(error);
+    }
+  };
+
+  const refreshSkulls = async () => {
+    try {
+      setSkulls(await fetchEditableSkulls());
+    } catch (error) {
+      toastError(error);
+    }
+  };
+
+  return { photos, skulls, loading, uploading, uploadPhotos, deletePhoto, refreshSkulls };
+};

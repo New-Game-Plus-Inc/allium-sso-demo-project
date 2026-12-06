@@ -1,7 +1,6 @@
 // Old demo, kept only as reference for the auth/MetaHuman/iframe tasks. Delete after Task 8.
 import { useLayoutEffect, useRef, useState } from "react";
 import sso from "@/config/sso.config";
-import FlameMetaHuman from "./FlameMetaHuman";
 
 const App = () => {
   const [email, setEmail] = useState<string>("ashik+lll@odyssey.stream");
@@ -107,7 +106,6 @@ const App = () => {
       <br />
       <br />
 
-      <FlameMetaHuman />
 
       {/* iframe: avatar picker, Image To Face and the MetaHuman editor */}
       <section

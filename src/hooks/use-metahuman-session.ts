@@ -1,0 +1,111 @@
+import { useEffect, useRef, useState } from "react";
+import type {
+  MetaHumanCreateOptions,
+  MetaHumanEditorHandle,
+  MetaHumanPreview,
+  MetaHumanSaved,
+  MetaHumanSession,
+  MetaHumanState,
+} from "@alliumcloud/avatar-sso-internal";
+import sso from "@/config/sso.config";
+import { toastError } from "@/lib/errors";
+
+export type MetaHumanAction = "start" | "save" | "edit" | "close" | "end";
+
+const headVersion = (state: MetaHumanState) =>
+  state.job.files.find((f) => f.name === "head.glb")?.modified;
+
+/**
+ * One MetaHuman session through sso.metahuman: resumes a running one on mount,
+ * follows its state and keeps the preview in step with the head.
+ */
+export const useMetaHumanSession = () => {
+  const [available, setAvailable] = useState<boolean | null>(null);
+  const [session, setSession] = useState<MetaHumanSession | null>(null);
+  const [state, setState] = useState<MetaHumanState | null>(null);
+  const [preview, setPreview] = useState<MetaHumanPreview | null>(null);
+  const [editor, setEditor] = useState<MetaHumanEditorHandle | null>(null);
+  const [pending, setPending] = useState<MetaHumanAction | null>(null);
+  const unfollow = useRef<(() => void) | null>(null);
+  const followed = useRef<MetaHumanSession | null>(null);
+
+  const follow = (next: MetaHumanSession) => {
+    unfollow.current?.();
+    followed.current = next;
+    setSession(next);
+    setState(next.state);
+    setPreview(null);
+
+    let shownVersion: number | undefined;
+    unfollow.current = next.onChange((nextState) => {
+      setState(nextState);
+      const version = headVersion(nextState);
+      if (nextState.job.glbReady && version !== shownVersion) {
+        shownVersion = version;
+        next.preview().then(setPreview, toastError);
+      }
+    });
+  };
+
+  useEffect(() => {
+    sso.metahuman
+      .available()
+      .then(async (isAvailable) => {
+        setAvailable(isAvailable);
+        if (!isAvailable) return;
+        const resumed = await sso.metahuman.resume();
+        if (resumed) follow(resumed);
+      })
+      .catch(toastError);
+
+    // Leaving the page stops following; the session keeps running and resumes on return.
+    return () => {
+      unfollow.current?.();
+      followed.current?.detach();
+    };
+  }, []);
+
+  const attempt = async <T>(action: MetaHumanAction, task: () => Promise<T>) => {
+    setPending(action);
+    try {
+      return await task();
+    } catch (error) {
+      toastError(error);
+      return null;
+    } finally {
+      setPending(null);
+    }
+  };
+
+  const create = (options: MetaHumanCreateOptions) =>
+    attempt("start", async () => follow(await sso.metahuman.create(options)));
+
+  const open = (skullId: string) =>
+    attempt("start", async () => follow(await sso.metahuman.open(skullId)));
+
+  const save = (name?: string): Promise<MetaHumanSaved | null> =>
+    attempt("save", () => session!.save(name));
+
+  const edit = (container: HTMLElement) =>
+    attempt("edit", async () => setEditor(await session!.edit(container)));
+
+  const closeEditor = () =>
+    attempt("close", async () => {
+      await editor?.close();
+      setEditor(null);
+    });
+
+  const end = () =>
+    attempt("end", async () => {
+      await editor?.close();
+      await session?.end();
+      unfollow.current?.();
+      followed.current = null;
+      setEditor(null);
+      setSession(null);
+      setState(null);
+      setPreview(null);
+    });
+
+  return { available, session, state, preview, editor, pending, create, open, save, edit, closeEditor, end };
+};
