@@ -21,6 +21,11 @@ export default defineConfig({
       ...(localSdk && { "@alliumcloud/avatar-sso-internal": sdkSrc }),
     },
   },
+  build: {
+    // The SDK and React share the entry chunk, and model-viewer (three.js) sits in the
+    // MetaHuman SDK page's chunk; both are expected to be past the 500 kB default.
+    chunkSizeWarningLimit: 1000,
+  },
   server: localSdk ? { fs: { allow: [".."] } } : undefined,
   define: {
     "process.env.SSO_CLIENT_URL": JSON.stringify("https://app-dev.2x22.com"),
