@@ -14,7 +14,6 @@ import { useLoader } from "@/context/loader/use-loader";
 import { toastError } from "@/lib/errors";
 import { getDisplayName } from "@/lib/user";
 import { paths } from "@/routes/paths";
-import { NAV_ITEMS } from "./nav-items";
 
 export const UserMenu = () => {
   const { user, signOut } = useAuth();
@@ -42,15 +41,6 @@ export const UserMenu = () => {
           </div>
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
-
-        {NAV_ITEMS.map(({ to, label, Icon }) => (
-          <DropdownMenuItem key={to} asChild className="md:hidden">
-            <Link to={to}>
-              <Icon /> {label}
-            </Link>
-          </DropdownMenuItem>
-        ))}
-        <DropdownMenuSeparator className="md:hidden" />
 
         <DropdownMenuItem asChild>
           <Link to={paths.profile}>
