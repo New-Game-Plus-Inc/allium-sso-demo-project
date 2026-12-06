@@ -1,0 +1,13 @@
+{
+  "refId": "proj_proj_418597283",
+  "projectId": "cmxbhmgr3000009qd9g6f5tul",
+  "appType": "REACT",
+  "ignores": [
+    "node_modules",
+    "dist",
+    "build"
+  ],
+  "applicationRoot": "./",
+  "envFile": "./.env.prod",
+  "ingress": "https://sso-metahuman-demo-3mapd9.sites.dev-env.allium.cloud"
+}
