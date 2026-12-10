@@ -1,3 +1,4 @@
+import type { AssetGender } from "@alliumcloud/avatar-sso-internal";
 import { useRef } from "react";
 import { CloudOff } from "lucide-react";
 import { toast } from "sonner";
@@ -13,8 +14,8 @@ const MetaHumanSdkPage = () => {
   const live = mh.session && mh.state && mh.state.phase !== "ended" && mh.state.phase !== "failed";
   const building = mh.state?.phase === "building";
 
-  const save = async (name?: string) => {
-    const saved = await mh.save(name);
+  const save = async (opts: { name?: string; gender: AssetGender }) => {
+    const saved = await mh.save(opts);
     if (saved) toast.success(`Saved “${saved.name}”`);
   };
 

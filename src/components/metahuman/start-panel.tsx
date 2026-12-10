@@ -82,7 +82,9 @@ export const StartPanel = ({ starting, onCreate, onOpen }: StartPanelProps) => {
           <CardDescription>Open one of your saved MetaHuman heads in a new session.</CardDescription>
         </CardHeader>
         <CardContent>
-          <SavedHeads skulls={library.skulls} loading={library.loading} disabled={starting} onOpen={onOpen} />
+          <SavedHeads skulls={library.skulls} loading={library.loading} disabled={starting} onOpen={onOpen}
+            onGenderChange={library.updateSkullGender}
+          />
         </CardContent>
       </Card>
     </div>

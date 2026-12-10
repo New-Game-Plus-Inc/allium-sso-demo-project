@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import type {
+  AssetGender,
   MetaHumanCreateOptions,
   MetaHumanEditorHandle,
   MetaHumanPreview,
@@ -83,8 +84,8 @@ export const useMetaHumanSession = () => {
   const open = (skullId: string) =>
     attempt("start", async () => follow(await sso.metahuman.open(skullId)));
 
-  const save = (name?: string): Promise<MetaHumanSaved | null> =>
-    attempt("save", () => session!.save(name));
+  const save = (opts: { name?: string; gender: AssetGender }): Promise<MetaHumanSaved | null> =>
+    attempt("save", () => session!.save(opts));
 
   const edit = (container: HTMLElement) =>
     attempt("edit", async () => setEditor(await session!.edit(container)));

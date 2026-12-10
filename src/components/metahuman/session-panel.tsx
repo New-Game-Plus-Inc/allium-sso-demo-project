@@ -1,10 +1,11 @@
 import { useState } from "react";
-import type { MetaHumanPreview, MetaHumanState } from "@alliumcloud/avatar-sso-internal";
+import type { AssetGender, MetaHumanPreview, MetaHumanState } from "@alliumcloud/avatar-sso-internal";
 import { Loader2, PencilRuler, Power, Save, Unplug } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import type { MetaHumanAction } from "@/hooks/use-metahuman-session";
+import { GenderSelect } from "./gender-select";
 import { HeadPreview } from "./head-preview";
 import { PhaseProgress } from "./phase-progress";
 
@@ -14,7 +15,7 @@ interface SessionPanelProps {
   preview: MetaHumanPreview | null;
   editorOpen: boolean;
   pending: MetaHumanAction | null;
-  onSave: (name?: string) => void;
+  onSave: (opts: { name?: string; gender: AssetGender }) => void;
   onEdit: () => void;
   onCloseEditor: () => void;
   onEnd: () => void;
@@ -35,6 +36,7 @@ export const SessionPanel = ({
   onEnd,
 }: SessionPanelProps) => {
   const [name, setName] = useState("");
+  const [gender, setGender] = useState<AssetGender | null>(null);
   const { phase } = state;
   const headReady = phase === "ready" || phase === "building" || phase === "editing";
   const over = phase === "ended" || phase === "failed";
@@ -58,10 +60,20 @@ export const SessionPanel = ({
                 onChange={(e) => setName(e.target.value)}
                 disabled={!headReady}
               />
+              <GenderSelect
+                aria-label="Gender"
+                className="sm:w-36"
+                placeholder="Gender *"
+                required
+                value={gender}
+                onChange={setGender}
+                disabled={!headReady}
+              />
               <Button
                 variant="secondary"
-                disabled={busy || phase !== "ready"}
-                onClick={() => onSave(name.trim() || undefined)}
+                disabled={busy || phase !== "ready" || !gender}
+                title={gender ? undefined : "Select a gender to save"}
+                onClick={() => gender && onSave({ name: name.trim() || undefined, gender })}
               >
                 <ActionIcon busy={pending === "save"} Icon={Save} /> Save head
               </Button>

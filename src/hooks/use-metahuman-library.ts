@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import type { Skull, UserPhoto } from "@alliumcloud/avatar-sso-internal";
+import type { AssetGender, Skull, UserPhoto } from "@alliumcloud/avatar-sso-internal";
 import sso from "@/config/sso.config";
 import { toastError } from "@/lib/errors";
 
@@ -52,5 +52,14 @@ export const useMetaHumanLibrary = () => {
     }
   };
 
-  return { photos, skulls, loading, uploading, uploadPhotos, deletePhoto, refreshSkulls };
+  const updateSkullGender = async (id: string, gender: AssetGender) => {
+    try {
+      const updated = await sso.skullUpdate(id, { gender });
+      setSkulls((prev) => prev.map((s) => (s.id === id ? { ...s, gender: updated.gender } : s)));
+    } catch (error) {
+      toastError(error);
+    }
+  };
+
+  return { photos, skulls, loading, uploading, uploadPhotos, deletePhoto, refreshSkulls, updateSkullGender };
 };
