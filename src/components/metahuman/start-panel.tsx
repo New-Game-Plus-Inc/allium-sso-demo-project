@@ -1,9 +1,11 @@
 import { useState } from "react";
+import type { AssetGender } from "@alliumcloud/avatar-sso-internal";
 import { Loader2, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { useMetaHumanLibrary } from "@/hooks/use-metahuman-library";
+import { GenderSelect } from "./gender-select";
 import { PhotoPicker } from "./photo-picker";
 import { SavedHeads } from "./saved-heads";
 
@@ -11,7 +13,7 @@ const MAX_PHOTOS = 5;
 
 interface StartPanelProps {
   starting: boolean;
-  onCreate: (options: { photos: string[]; hair?: string; name?: string }) => void;
+  onCreate: (options: { photos: string[]; hair?: string; name?: string; gender: AssetGender }) => void;
   onOpen: (skullId: string) => void;
 }
 
@@ -21,6 +23,7 @@ export const StartPanel = ({ starting, onCreate, onOpen }: StartPanelProps) => {
   const [selected, setSelected] = useState<string[]>([]);
   const [hairId, setHairId] = useState<string | null>(null);
   const [name, setName] = useState("");
+  const [gender, setGender] = useState<AssetGender | null>(null);
 
   const toggle = (id: string) => {
     if (selected.includes(id)) {
@@ -38,7 +41,7 @@ export const StartPanel = ({ starting, onCreate, onOpen }: StartPanelProps) => {
   };
 
   const create = () =>
-    onCreate({ photos: selected, hair: hairId ?? undefined, name: name.trim() || undefined });
+    gender && onCreate({ photos: selected, hair: hairId ?? undefined, name: name.trim() || undefined, gender });
 
   return (
     <div className="space-y-6">
@@ -68,7 +71,15 @@ export const StartPanel = ({ starting, onCreate, onOpen }: StartPanelProps) => {
               onChange={(e) => setName(e.target.value)}
               className="sm:max-w-xs"
             />
-            <Button disabled={starting || selected.length === 0} onClick={create} className="sm:ml-auto">
+            <GenderSelect
+              aria-label="Gender"
+              className="sm:w-36"
+              placeholder="Gender *"
+              required
+              value={gender}
+              onChange={setGender}
+            />
+            <Button disabled={starting || selected.length === 0 || !gender} onClick={create} className="sm:ml-auto">
               {starting ? <Loader2 className="animate-spin" /> : <Sparkles />}
               Create from {selected.length || "no"} photo{selected.length === 1 ? "" : "s"}
             </Button>

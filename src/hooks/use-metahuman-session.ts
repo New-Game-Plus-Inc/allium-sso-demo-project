@@ -8,6 +8,7 @@ import type {
   MetaHumanSession,
   MetaHumanState,
 } from "@alliumcloud/avatar-sso-internal";
+import { toast } from "sonner";
 import sso from "@/config/sso.config";
 import { toastError } from "@/lib/errors";
 
@@ -79,7 +80,15 @@ export const useMetaHumanSession = () => {
   };
 
   const create = (options: MetaHumanCreateOptions) =>
-    attempt("start", async () => follow(await sso.metahuman.create(options)));
+    attempt("start", async () => {
+      const session = await sso.metahuman.create(options);
+      follow(session);
+      // the head is saved on its own once made, then the session ends
+      session
+        .stored()
+        .then((saved) => toast.success(`“${saved.name}” is saved. Open it from your saved heads to edit.`))
+        .catch(toastError);
+    });
 
   const open = (skullId: string) =>
     attempt("start", async () => follow(await sso.metahuman.open(skullId)));
