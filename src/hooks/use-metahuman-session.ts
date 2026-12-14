@@ -1,10 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import type {
-  AssetGender,
   MetaHumanCreateOptions,
   MetaHumanEditorHandle,
   MetaHumanPreview,
-  MetaHumanSaved,
   MetaHumanSession,
   MetaHumanState,
 } from "@alliumcloud/avatar-sso-internal";
@@ -12,7 +10,7 @@ import { toast } from "sonner";
 import sso from "@/config/sso.config";
 import { toastError } from "@/lib/errors";
 
-export type MetaHumanAction = "start" | "save" | "edit" | "close" | "end";
+export type MetaHumanAction = "start" | "edit" | "close" | "end";
 
 const headVersion = (state: MetaHumanState) =>
   state.job.files.find((f) => f.name === "head.glb")?.modified;
@@ -83,18 +81,15 @@ export const useMetaHumanSession = () => {
     attempt("start", async () => {
       const session = await sso.metahuman.create(options);
       follow(session);
-      // the head is saved on its own once made, then the session ends
+      // the session ends once the head is made, and the head is saved on its own
       session
         .stored()
-        .then((saved) => toast.success(`“${saved.name}” is saved. Open it from your saved heads to edit.`))
+        .then((saved) => saved && toast.success(`“${saved.name}” is saved. Open it from your saved heads to edit.`))
         .catch(toastError);
     });
 
   const open = (skullId: string) =>
     attempt("start", async () => follow(await sso.metahuman.open(skullId)));
-
-  const save = (opts: { name?: string; gender: AssetGender }): Promise<MetaHumanSaved | null> =>
-    attempt("save", () => session!.save(opts));
 
   const edit = (container: HTMLElement) =>
     attempt("edit", async () => setEditor(await session!.edit(container)));
@@ -108,7 +103,13 @@ export const useMetaHumanSession = () => {
   const end = () =>
     attempt("end", async () => {
       await editor?.close();
-      await session?.end();
+      const ended = session;
+      await ended?.end();
+      // content delivery saves the editor's changes as the session ends
+      ended
+        ?.stored()
+        .then((saved) => saved && toast.success(`Your changes to “${saved.name}” are saved.`))
+        .catch(toastError);
       unfollow.current?.();
       followed.current = null;
       setEditor(null);
@@ -117,5 +118,5 @@ export const useMetaHumanSession = () => {
       setPreview(null);
     });
 
-  return { available, session, state, preview, editor, pending, create, open, save, edit, closeEditor, end };
+  return { available, session, state, preview, editor, pending, create, open, edit, closeEditor, end };
 };

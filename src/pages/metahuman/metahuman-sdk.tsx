@@ -1,7 +1,5 @@
-import type { AssetGender } from "@alliumcloud/avatar-sso-internal";
 import { useRef } from "react";
 import { CloudOff } from "lucide-react";
-import { toast } from "sonner";
 import { EditorStage } from "@/components/metahuman/editor-stage";
 import { SessionPanel } from "@/components/metahuman/session-panel";
 import { StartPanel } from "@/components/metahuman/start-panel";
@@ -14,16 +12,11 @@ const MetaHumanSdkPage = () => {
   const live = mh.session && mh.state && mh.state.phase !== "ended" && mh.state.phase !== "failed";
   const building = mh.state?.phase === "building";
 
-  const save = async (opts: { name?: string; gender: AssetGender }) => {
-    const saved = await mh.save(opts);
-    if (saved) toast.success(`Saved “${saved.name}”`);
-  };
-
   return (
     <div className="space-y-8">
       <div>
         <h1 className="text-2xl font-semibold tracking-tight">Image → MetaHuman · SDK</h1>
-        <p className="text-muted-foreground">Built on the SDK&apos;s MetaHuman APIs: photos to a head you can save and edit.</p>
+        <p className="text-muted-foreground">Built on the SDK&apos;s MetaHuman APIs: photos to a head saved on its own, then edited from your saved heads.</p>
       </div>
 
       {mh.available === null && <Skeleton className="h-72 w-full rounded-xl" />}
@@ -45,7 +38,6 @@ const MetaHumanSdkPage = () => {
           preview={mh.preview}
           editorOpen={!!mh.editor}
           pending={mh.pending}
-          onSave={save}
           onEdit={() => editorRef.current && mh.edit(editorRef.current)}
           onCloseEditor={mh.closeEditor}
           onEnd={mh.end}

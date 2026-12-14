@@ -1,11 +1,8 @@
-import { useState } from "react";
-import type { AssetGender, MetaHumanPreview, MetaHumanState } from "@alliumcloud/avatar-sso-internal";
-import { Loader2, PencilRuler, Power, Save, Unplug } from "lucide-react";
+import type { MetaHumanPreview, MetaHumanState } from "@alliumcloud/avatar-sso-internal";
+import { Loader2, PencilRuler, Power, Unplug } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
 import type { MetaHumanAction } from "@/hooks/use-metahuman-session";
-import { GenderSelect } from "./gender-select";
 import { HeadPreview } from "./head-preview";
 import { PhaseProgress } from "./phase-progress";
 
@@ -15,13 +12,12 @@ interface SessionPanelProps {
   preview: MetaHumanPreview | null;
   editorOpen: boolean;
   pending: MetaHumanAction | null;
-  onSave: (opts: { name?: string; gender: AssetGender }) => void;
   onEdit: () => void;
   onCloseEditor: () => void;
   onEnd: () => void;
 }
 
-const ActionIcon = ({ busy, Icon }: { busy: boolean; Icon: typeof Save }) =>
+const ActionIcon = ({ busy, Icon }: { busy: boolean; Icon: typeof Power }) =>
   busy ? <Loader2 className="animate-spin" /> : <Icon />;
 
 export const SessionPanel = ({
@@ -30,13 +26,10 @@ export const SessionPanel = ({
   preview,
   editorOpen,
   pending,
-  onSave,
   onEdit,
   onCloseEditor,
   onEnd,
 }: SessionPanelProps) => {
-  const [name, setName] = useState("");
-  const [gender, setGender] = useState<AssetGender | null>(null);
   const { phase } = state;
   const headReady = phase === "ready" || phase === "building" || phase === "editing";
   const over = phase === "ended" || phase === "failed";
@@ -53,32 +46,6 @@ export const SessionPanel = ({
           <PhaseProgress state={state} />
 
           <div className="space-y-3 border-t pt-6">
-            <div className="flex flex-col gap-2 sm:flex-row">
-              <Input
-                placeholder="Name to save as (optional)"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                disabled={!headReady}
-              />
-              <GenderSelect
-                aria-label="Gender"
-                className="sm:w-36"
-                placeholder="Gender *"
-                required
-                value={gender}
-                onChange={setGender}
-                disabled={!headReady}
-              />
-              <Button
-                variant="secondary"
-                disabled={busy || phase !== "ready" || !gender}
-                title={gender ? undefined : "Select a gender to save"}
-                onClick={() => gender && onSave({ name: name.trim() || undefined, gender })}
-              >
-                <ActionIcon busy={pending === "save"} Icon={Save} /> Save head
-              </Button>
-            </div>
-
             <div className="flex flex-wrap gap-2">
               {editorOpen ? (
                 <Button variant="outline" disabled={busy} onClick={onCloseEditor}>
@@ -95,7 +62,7 @@ export const SessionPanel = ({
               </Button>
             </div>
             <p className="text-xs text-muted-foreground">
-              Ending frees the GPU. Anything you have not saved is lost.
+              Saves are automatic: the editor's Save &amp; Publish, and whatever is left when the session ends. Ending frees the GPU.
             </p>
           </div>
         </CardContent>
