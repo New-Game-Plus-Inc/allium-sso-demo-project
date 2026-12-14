@@ -81,3 +81,30 @@
     @apply bg-background text-foreground font-sans antialiased;
   }
 }
+
+/* Large-screen scaling: Tailwind sizes are rem-based, so bumping the root
+   font-size scales spacing, type and components proportionally. */
+@layer base {
+  html {
+    font-size: 100%;
+  }
+  @media (min-width: 1920px) {
+    html { font-size: 106.25%; } /* 17px */
+  }
+  @media (min-width: 2560px) {
+    html { font-size: 125%; } /* 20px – 1440p / ultrawide */
+  }
+  @media (min-width: 3200px) {
+    html { font-size: 150%; } /* 24px – 4K at 100% scaling */
+  }
+}
+
+@utility page-container {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 80rem;
+  padding-inline: 1rem;
+  @media (width >= 40rem) { padding-inline: 1.5rem; }
+  @media (width >= 80rem) { padding-inline: 2.5rem; max-width: 90rem; }
+  @media (width >= 120rem) { max-width: 100rem; }
+}

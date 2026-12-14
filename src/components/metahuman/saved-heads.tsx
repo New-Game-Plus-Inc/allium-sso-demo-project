@@ -14,7 +14,7 @@ interface SavedHeadsProps {
 export const SavedHeads = ({ skulls, loading, disabled, onOpen, onGenderChange }: SavedHeadsProps) => {
   if (loading) {
     return (
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-6">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-6 2xl:grid-cols-8">
         {Array.from({ length: 4 }, (_, i) => (
           <Skeleton key={i} className="aspect-square rounded-lg" />
         ))}
@@ -27,7 +27,7 @@ export const SavedHeads = ({ skulls, loading, disabled, onOpen, onGenderChange }
   }
 
   return (
-    <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-6">
+    <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-6 2xl:grid-cols-8">
       {skulls.map((skull) => (
         <div key={skull.id} className="overflow-hidden rounded-lg border transition hover:border-primary/50">
           <button

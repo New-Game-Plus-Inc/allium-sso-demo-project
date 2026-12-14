@@ -41,7 +41,7 @@ const HomePage = () => {
         <p className="mt-1 text-muted-foreground">Pick how you want to turn a photo into a MetaHuman.</p>
       </div>
 
-      <div className="grid gap-6 md:grid-cols-2">
+      <div className="grid gap-6 md:grid-cols-2 xl:gap-8">
         {OPTIONS.map(({ to, title, description, tag, Icon }) => (
           <Link key={to} to={to} className="group rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-ring">
             <Card className="h-full transition-all group-hover:-translate-y-0.5 group-hover:border-primary/40 group-hover:shadow-md">
