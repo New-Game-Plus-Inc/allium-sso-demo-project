@@ -108,3 +108,60 @@
   @media (width >= 80rem) { padding-inline: 2.5rem; max-width: 90rem; }
   @media (width >= 120rem) { max-width: 100rem; }
 }
+
+@layer components {
+  .avatar-lab__hero {
+    position: relative;
+    isolation: isolate;
+    background:
+      linear-gradient(112deg, color-mix(in oklch, var(--card) 88%, var(--primary) 12%), var(--card)),
+      var(--card);
+  }
+
+  .avatar-lab__hero::after {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    opacity: 0.45;
+    background-image: linear-gradient(color-mix(in oklch, var(--primary) 18%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in oklch, var(--primary) 18%, transparent) 1px, transparent 1px);
+    background-size: 32px 32px;
+    content: "";
+    mask-image: linear-gradient(to right, black, transparent 85%);
+  }
+
+  .avatar-lab__orb {
+    position: absolute;
+    z-index: -1;
+    border-radius: 9999px;
+    filter: blur(4px);
+    pointer-events: none;
+  }
+
+  .avatar-lab__orb--one {
+    top: -7rem;
+    right: 8%;
+    width: 18rem;
+    height: 18rem;
+    background: color-mix(in oklch, var(--primary) 22%, transparent);
+  }
+
+  .avatar-lab__orb--two {
+    right: 22%;
+    bottom: -9rem;
+    width: 14rem;
+    height: 14rem;
+    background: color-mix(in oklch, var(--primary) 12%, transparent);
+  }
+
+  .avatar-lab__workspace {
+    background: linear-gradient(145deg, color-mix(in oklch, var(--card) 94%, var(--primary) 6%), var(--card));
+  }
+
+  .avatar-viewport__grid {
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(rgb(148 163 184 / 0.08) 1px, transparent 1px), linear-gradient(90deg, rgb(148 163 184 / 0.08) 1px, transparent 1px);
+    background-size: 28px 28px;
+    mask-image: radial-gradient(circle at center, black, transparent 75%);
+  }
+}

@@ -41,7 +41,7 @@ export const PhotoPicker = ({
         className="flex aspect-square flex-col items-center justify-center gap-2 rounded-lg border-2 border-dashed text-sm text-muted-foreground transition-colors hover:border-primary/50 hover:text-primary disabled:opacity-60"
       >
         {uploading ? <Loader2 className="size-6 animate-spin" /> : <ImagePlus className="size-6" />}
-        {uploading ? "Uploading" : "Upload"}
+        {uploading ? "Uploading" : "Add photos"}
       </button>
       <input
         ref={inputRef}

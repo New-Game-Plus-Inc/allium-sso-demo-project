@@ -1,6 +1,6 @@
 import { useState } from "react";
 import type { AssetGender } from "@alliumcloud/avatar-sso-internal";
-import { Loader2, Sparkles } from "lucide-react";
+import { Camera, Check, Loader2, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -48,11 +48,31 @@ export const StartPanel = ({ starting, onCreate, onOpen }: StartPanelProps) => {
       <Card>
         <CardHeader>
           <CardTitle>New head from photos</CardTitle>
-          <CardDescription>
-            Select 1 to {MAX_PHOTOS} clear photos of the same face. Optionally pick the photo to take the hair from.
-          </CardDescription>
+          <CardDescription>Capture or upload these three photos before creating your head.</CardDescription>
         </CardHeader>
         <CardContent className="space-y-6">
+          <div className="rounded-xl border bg-muted/35 p-4">
+            <div className="mb-3 flex items-center gap-2 text-sm font-medium">
+              <span className="grid size-7 place-items-center rounded-lg bg-primary/10 text-primary"><Camera className="size-4" /></span>
+              Photo checklist
+            </div>
+            <div className="grid gap-2 sm:grid-cols-3">
+              {[
+                ["1", "Face forward", "Look straight into the camera"],
+                ["2", "Turn slightly left", "Keep your face fully visible"],
+                ["3", "Turn slightly right", "Keep your face fully visible"],
+              ].map(([number, title, hint]) => (
+                <div key={number} className="flex gap-3 rounded-lg bg-background/70 p-3">
+                  <span className="grid size-6 shrink-0 place-items-center rounded-full bg-primary text-xs font-semibold text-primary-foreground">{number}</span>
+                  <span>
+                    <span className="block text-sm font-medium">{title}</span>
+                    <span className="block text-xs text-muted-foreground">{hint}</span>
+                  </span>
+                </div>
+              ))}
+            </div>
+            <p className="mt-3 flex items-center gap-1.5 text-xs text-muted-foreground"><Check className="size-3.5 text-primary" /> Use even lighting, remove sunglasses, and keep the same expression.</p>
+          </div>
           <PhotoPicker
             photos={library.photos}
             loading={library.loading}
