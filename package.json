@@ -11,7 +11,7 @@
     "dev:local": "LOCAL_SDK=1 vite"
   },
   "dependencies": {
-    "@alliumcloud/avatar-sso-internal": "^2.7.0-dev.a96eb39",
+    "@alliumcloud/avatar-sso-internal": "^2.7.0-dev.7cdb20c",
     "@fontsource-variable/inter": "^5.3.1",
     "@google/model-viewer": "^4.1.0",
     "@tailwindcss/vite": "^4.3.5",
