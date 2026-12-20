@@ -23,7 +23,7 @@ npm run lint
 | `/auth` | signed out | Sign in / sign up with a one-time code or a magic link |
 | `/` | signed in | Entry to both MetaHuman flows |
 | `/profile` | signed in | Name and profile photo |
-| `/metahuman/sdk` | signed in | Photos → MetaHuman built on `sso.metahuman` (create, resume, preview, save, editor) |
+| `/metahuman/sdk` | signed in | Asset library; with `?tab=metahuman`, photos → MetaHuman built on `sso.metahuman` (create, resume, preview, save, editor) |
 | `/metahuman/iframe` | signed in | The hosted studio mounted with `sso.mountAvatarPicker` |
 
 ## Structure

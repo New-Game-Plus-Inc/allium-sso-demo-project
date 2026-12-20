@@ -23,13 +23,17 @@ export const useMetaHumanLibrary = () => {
       .finally(() => setLoading(false));
   }, []);
 
-  const uploadPhotos = async (files: File[]) => {
+  /** Uploads the photos and returns their ids; none if an upload failed. */
+  const uploadPhotos = async (files: File[]): Promise<string[]> => {
     setUploading(true);
     try {
-      for (const file of files) await sso.photoUpload(file);
+      const ids: string[] = [];
+      for (const file of files) ids.push(await sso.photoUpload(file));
       setPhotos(await fetchPhotos());
+      return ids;
     } catch (error) {
       toastError(error);
+      return [];
     } finally {
       setUploading(false);
     }

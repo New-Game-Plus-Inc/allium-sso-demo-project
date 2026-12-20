@@ -1,8 +1,10 @@
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
 import type { Body, ClothingMaterialType, ClothingType, Material, Skull } from "@alliumcloud/avatar-sso-internal";
-import { Box, ImageOff, Palette, PersonStanding, RefreshCw, ScanFace, type LucideIcon } from "lucide-react";
+import { ImageOff, PersonStanding, ScanFace, type LucideIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
+import { Icon } from "@/components/shared/icon";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import sso from "@/config/sso.config";
 import { toastError } from "@/lib/errors";
 import { cn } from "@/lib/utils";
@@ -23,7 +25,7 @@ const KIND_FILTERS: { value: KindFilter; label: string }[] = [
   { value: "SHADER", label: "Shaders" },
 ];
 
-const GRID = "grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6";
+const GRID = "grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6";
 
 /** SDK-only asset browser. Rendering and composition intentionally live in the hosted iframe. */
 export const GlbPlayground = () => {
@@ -78,104 +80,75 @@ export const GlbPlayground = () => {
   const busy = loading || materialsLoading;
 
   return (
-    <section className="rounded-2xl border bg-card p-4 shadow-sm sm:p-6">
-      <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-        <div className="min-w-0">
-          <p className="text-lg font-semibold">Avatar asset library</p>
-          <p className="mt-1 text-sm text-muted-foreground">Heads, bodies, and textures available to this signed-in user.</p>
+    <Tabs defaultValue="heads" className="gap-6 rounded-xl border bg-card p-4 shadow-xs sm:p-8">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b pb-4">
+        <div className="space-y-1">
+          <h2 className="font-serif text-2xl tracking-[-0.25px]">Avatar asset library</h2>
+          <p className="text-sm text-muted-foreground">Heads, bodies, and textures available to this signed-in user.</p>
         </div>
-        <Button variant="outline" className="w-full sm:w-auto" onClick={refresh} disabled={busy}>
-          <RefreshCw className={cn(busy && "animate-spin")} /> Refresh assets
-        </Button>
+        <div className="flex flex-wrap items-center gap-2">
+          <TabsList aria-label="Asset categories">
+            <TabsTrigger value="heads">Heads{!loading && ` · ${heads.length}`}</TabsTrigger>
+            <TabsTrigger value="bodies">Bodies{!loading && ` · ${bodies.length}`}</TabsTrigger>
+            <TabsTrigger value="textures">Textures{!materialsLoading && ` · ${shown.length}`}</TabsTrigger>
+          </TabsList>
+          <Button variant="outline" className="gap-1 rounded-xl tracking-[0.1px]" onClick={refresh} disabled={busy}>
+            <Icon name="refresh" className={cn(busy && "animate-spin")} /> Refresh assets
+          </Button>
+        </div>
       </div>
 
-      <div className="space-y-8">
-        <AssetSection title="Heads" description="Saved avatar and MetaHuman heads" Icon={ScanFace} loading={loading} count={heads.length} empty="No heads are available yet.">
+      <TabsContent value="heads">
+        <AssetShelf loading={loading} count={heads.length} empty="No heads are available yet.">
           {heads.map((head) => (
             <AssetCard key={head.id} Placeholder={ScanFace} image={head.previewUrl} name={head.name} meta={`${head.provider === "METAHUMAN" ? "MetaHuman" : "Avatar"} · ${head.gender.toLowerCase()}`} />
           ))}
-        </AssetSection>
+        </AssetShelf>
+      </TabsContent>
 
-        <AssetSection title="Bodies" description="Available body shapes" Icon={Box} loading={loading} count={bodies.length} empty="No bodies are available for this project.">
+      <TabsContent value="bodies">
+        <AssetShelf loading={loading} count={bodies.length} empty="No bodies are available for this project.">
           {bodies.map((body) => (
             <AssetCard key={body.id} Placeholder={PersonStanding} name={body.name} meta={`${body.shape.toLowerCase()} · ${body.height.toLowerCase()}`} />
           ))}
-        </AssetSection>
+        </AssetShelf>
+      </TabsContent>
 
-        <AssetSection
-          title="Textures"
-          description="Clothing textures and shaders"
-          Icon={Palette}
-          loading={materialsLoading}
-          count={shown.length}
-          empty="No materials match these filters."
-          toolbar={
-            <div className="flex flex-wrap gap-2">
-              <FilterGroup label="Cloth" options={CLOTH_FILTERS} value={clothType} onChange={changeClothType} />
-              <FilterGroup label="Kind" options={KIND_FILTERS} value={kind} onChange={setKind} />
-            </div>
-          }
-        >
+      <TabsContent value="textures" className="space-y-4">
+        <div className="flex flex-wrap gap-2">
+          <FilterGroup label="Cloth" options={CLOTH_FILTERS} value={clothType} onChange={changeClothType} />
+          <FilterGroup label="Kind" options={KIND_FILTERS} value={kind} onChange={setKind} />
+        </div>
+        <AssetShelf loading={materialsLoading} count={shown.length} empty="No materials match these filters.">
           {shown.map((material) => (
             <MaterialCard key={material.id} material={material} />
           ))}
-        </AssetSection>
-      </div>
-    </section>
+        </AssetShelf>
+      </TabsContent>
+    </Tabs>
   );
 };
 
-const AssetSection = ({
-  title,
-  description,
-  Icon,
-  loading,
-  count,
-  empty,
-  toolbar,
-  children,
-}: {
-  title: string;
-  description: string;
-  Icon: LucideIcon;
-  loading: boolean;
-  count: number;
-  empty: string;
-  toolbar?: ReactNode;
-  children: ReactNode;
-}) => (
-  <div className="space-y-3">
-    <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-      <div className="flex min-w-0 items-center gap-3">
-        <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary">
-          <Icon className="size-4" />
-        </span>
-        <div className="min-w-0">
-          <p className="font-medium">
-            {title}
-            {!loading && <span className="ml-2 text-xs font-normal text-muted-foreground">{count}</span>}
-          </p>
-          <p className="text-xs text-muted-foreground">{description}</p>
-        </div>
-      </div>
-      {toolbar}
-    </div>
-    {loading ? (
+const AssetShelf = ({ loading, count, empty, children }: { loading: boolean; count: number; empty: string; children: ReactNode }) => {
+  if (loading) {
+    return (
       <div className={GRID}>
         {Array.from({ length: 6 }, (_, i) => (
           <Skeleton key={i} className="aspect-[4/5] w-full rounded-xl" />
         ))}
       </div>
-    ) : count ? (
-      <div className={GRID}>{children}</div>
-    ) : (
+    );
+  }
+  if (!count) {
+    return (
       <div className="flex min-h-30 items-center justify-center rounded-xl border border-dashed px-5 text-center text-sm text-muted-foreground">{empty}</div>
-    )}
-  </div>
-);
+    );
+  }
+  return <div className={GRID}>{children}</div>;
+};
 
 const FilterGroup = <T extends string>({ label, options, value, onChange }: { label: string; options: { value: T; label: string }[]; value: T; onChange: (v: T) => void }) => (
-  <div role="group" aria-label={label} className="flex flex-wrap rounded-lg border bg-muted/40 p-0.5">
+  <div role="group" aria-label={label} className="flex flex-wrap rounded-lg border bg-background p-0.5">
     {options.map((o) => (
       <button
         key={o.value}
@@ -184,7 +157,7 @@ const FilterGroup = <T extends string>({ label, options, value, onChange }: { la
         onClick={() => onChange(o.value)}
         className={cn(
           "rounded-md px-2.5 py-1 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground",
-          value === o.value && "bg-background text-foreground shadow-sm",
+          value === o.value && "bg-primary text-primary-foreground hover:text-primary-foreground",
         )}
       >
         {o.label}
@@ -199,19 +172,19 @@ const AssetCard = ({ image, swatch, Placeholder = ImageOff, name, meta }: { imag
   return (
     <article className="min-w-0 overflow-hidden rounded-xl border bg-background">
       {showImage ? (
-        <img src={image} alt="" loading="lazy" onError={() => setFailed(true)} className="aspect-square w-full bg-muted object-cover" />
+        <img src={image} alt="" loading="lazy" onError={() => setFailed(true)} className="aspect-square w-full border-b bg-muted object-cover" />
       ) : swatch ? (
-        <div className="aspect-square w-full" style={{ background: swatch }} />
+        <div className="aspect-square w-full border-b" style={{ background: swatch }} />
       ) : (
-        <div className="grid aspect-square w-full place-items-center bg-linear-to-br from-muted to-muted/40 text-muted-foreground/60">
+        <div className="grid aspect-square w-full place-items-center border-b bg-linear-to-br from-muted to-muted/40 text-muted-foreground/60">
           <Placeholder className="size-1/3" strokeWidth={1.25} />
         </div>
       )}
-      <div className="space-y-1 p-2">
-        <p className="truncate text-xs font-medium" title={name}>
+      <div className="p-2">
+        <p className="truncate text-xs leading-4.5 font-medium tracking-[0.1px]" title={name}>
           {name}
         </p>
-        <p className="truncate text-[11px] text-muted-foreground">{meta}</p>
+        <p className="truncate text-xs text-muted-foreground">{meta}</p>
       </div>
     </article>
   );

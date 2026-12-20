@@ -19,8 +19,8 @@ const MetaHumanIframePage = () => {
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight">Image → MetaHuman · Iframe</h1>
-          <p className="text-muted-foreground">
+          <h1 className="font-serif text-2xl tracking-[-0.25px]">Image → MetaHuman · Iframe</h1>
+          <p className="mt-1 text-sm text-muted-foreground">
             The hosted experience, mounted with one SDK call and signed in as you.
           </p>
         </div>
@@ -28,7 +28,7 @@ const MetaHumanIframePage = () => {
           <span
             className={cn(
               "rounded-full px-3 py-1 text-xs font-medium",
-              jobStatus === "failed" ? "bg-destructive/10 text-destructive" : "bg-primary/10 text-primary",
+              jobStatus === "failed" ? "bg-destructive/10 text-destructive" : "bg-accent text-accent-foreground",
             )}
           >
             {JOB_LABEL[jobStatus]}
@@ -36,11 +36,11 @@ const MetaHumanIframePage = () => {
         )}
       </div>
 
-      <div className="relative h-[calc(100svh-14rem)] min-h-140 overflow-hidden rounded-xl border bg-muted">
+      <div className="relative h-[calc(100svh-20.375rem)] min-h-140 overflow-hidden bg-[#e0e3e7]">
         <div ref={containerRef} className="size-full" />
 
         {status === "mounting" && (
-          <div className="absolute inset-0 grid place-items-center bg-muted text-sm text-muted-foreground">
+          <div className="absolute inset-0 grid place-items-center bg-[#e0e3e7] text-sm text-muted-foreground">
             <div className="space-y-3 text-center">
               <Loader2 className="mx-auto size-8 animate-spin text-primary" />
               <p>Loading the MetaHuman studio…</p>
@@ -49,7 +49,7 @@ const MetaHumanIframePage = () => {
         )}
 
         {status === "error" && (
-          <div className="absolute inset-0 grid place-items-center bg-muted p-6">
+          <div className="absolute inset-0 grid place-items-center bg-[#e0e3e7] p-6">
             <div className="max-w-sm space-y-4 text-center">
               <AlertCircle className="mx-auto size-8 text-destructive" />
               <p className="font-medium">The studio could not be loaded</p>

@@ -47,7 +47,7 @@ export const PhaseProgress = ({ state }: { state: MetaHumanState }) => {
               key={phase}
               className={cn(
                 i < index && "text-muted-foreground",
-                i === index && "font-semibold text-primary",
+                i === index && "font-semibold text-foreground",
                 i > index && "text-muted-foreground/50",
               )}
             >

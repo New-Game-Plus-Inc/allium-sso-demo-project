@@ -8,12 +8,12 @@ interface EditorStageProps {
   building: boolean;
 }
 
-/** Always mounted: session.edit() streams the editor into this element. */
+/** Always mounted: session.edit() streams the editor into this element. Hidden, it also cancels the page's 24px gap. */
 export const EditorStage = ({ ref, visible, building }: EditorStageProps) => (
   <div
     className={cn(
       "relative overflow-hidden rounded-2xl bg-[#090b12] transition-all",
-      visible ? "aspect-video w-full border border-slate-800 shadow-2xl" : "h-0",
+      visible ? "aspect-video w-full border border-slate-800 shadow-2xl" : "-mt-6 h-0",
     )}
   >
     <div className="absolute top-0 right-0 left-0 z-10 flex h-10 items-center justify-between border-b border-white/10 bg-slate-950/80 px-4 text-[11px] font-medium tracking-wide text-white/65 backdrop-blur">

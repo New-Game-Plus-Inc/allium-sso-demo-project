@@ -9,8 +9,8 @@ const ProfilePage = () => {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight">Profile</h1>
-        <p className="text-muted-foreground">Manage your photo and personal details.</p>
+        <h1 className="font-serif text-2xl tracking-[-0.25px]">Profile</h1>
+        <p className="text-sm text-muted-foreground">Manage your photo and personal details.</p>
       </div>
       <div className="grid items-start gap-6 lg:grid-cols-[18rem_1fr] xl:grid-cols-[20rem_1fr] xl:gap-8">
         <AvatarCard />

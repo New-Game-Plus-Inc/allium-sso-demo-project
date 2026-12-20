@@ -44,7 +44,7 @@ export const AvatarCard = () => {
           className="group relative rounded-full outline-none focus-visible:ring-2 focus-visible:ring-ring"
           aria-label="Change profile photo"
         >
-          <UserAvatar user={user} className="size-28 text-3xl" />
+          <UserAvatar user={user} className="size-28 [&_[data-slot=avatar-fallback]]:text-3xl" />
           <span className="absolute inset-0 grid place-items-center rounded-full bg-black/50 text-white opacity-0 transition-opacity group-hover:opacity-100">
             <Camera className="size-6" />
           </span>

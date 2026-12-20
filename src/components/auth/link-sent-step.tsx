@@ -9,7 +9,7 @@ interface LinkSentStepProps {
 
 export const LinkSentStep = ({ email, pending, onResend }: LinkSentStepProps) => (
   <div className="space-y-6 text-center">
-    <div className="mx-auto grid size-14 place-items-center rounded-full bg-primary/10 text-primary">
+    <div className="mx-auto grid size-14 place-items-center rounded-full bg-accent text-accent-foreground">
       <MailCheck className="size-7" />
     </div>
     <p className="text-sm text-muted-foreground">

@@ -14,22 +14,20 @@ interface SavedHeadsProps {
 export const SavedHeads = ({ skulls, loading, disabled, onOpen, onGenderChange }: SavedHeadsProps) => {
   if (loading) {
     return (
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-6 2xl:grid-cols-8">
-        {Array.from({ length: 4 }, (_, i) => (
+      <div className="grid max-h-96 grid-cols-2 gap-3 overflow-y-auto sm:grid-cols-3">
+        {Array.from({ length: 3 }, (_, i) => (
           <Skeleton key={i} className="aspect-square rounded-lg" />
         ))}
       </div>
     );
   }
 
-  if (skulls.length === 0) {
-    return <p className="text-sm text-muted-foreground">No saved heads yet. Save one from a session to edit it later.</p>;
-  }
+  if (skulls.length === 0) return null;
 
   return (
-    <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-6 2xl:grid-cols-8">
+    <div className="grid max-h-96 grid-cols-2 gap-3 overflow-y-auto sm:grid-cols-3">
       {skulls.map((skull) => (
-        <div key={skull.id} className="overflow-hidden rounded-lg border transition hover:border-primary/50">
+        <div key={skull.id} className="overflow-hidden rounded-lg border transition hover:border-primary-border">
           <button
             type="button"
             disabled={disabled}
@@ -47,7 +45,7 @@ export const SavedHeads = ({ skulls, loading, disabled, onOpen, onGenderChange }
           <div className="px-2 pb-2">
             <GenderSelect
               aria-label={`Gender of ${skull.name}`}
-              className="h-7 w-full px-2 text-xs"
+              className="h-7 w-full pr-7 pl-2 text-xs"
               value={skull.gender}
               onChange={(g) => g !== skull.gender && onGenderChange(skull.id, g)}
               disabled={disabled}

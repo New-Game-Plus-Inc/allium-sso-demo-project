@@ -1,10 +1,10 @@
-import { KeyRound, Link2 } from "lucide-react";
+import { Icon, type IconName } from "@/components/shared/icon";
 import type { SignInMethod } from "@/context/auth/auth-context";
 import { cn } from "@/lib/utils";
 
-const OPTIONS: { value: SignInMethod; label: string; Icon: typeof KeyRound }[] = [
-  { value: "otp", label: "One-time code", Icon: KeyRound },
-  { value: "magic-link", label: "Magic link", Icon: Link2 },
+const OPTIONS: { value: SignInMethod; label: string; icon: IconName }[] = [
+  { value: "otp", label: "One-time code", icon: "key" },
+  { value: "magic-link", label: "Magic link", icon: "link" },
 ];
 
 interface MethodToggleProps {
@@ -14,7 +14,7 @@ interface MethodToggleProps {
 
 export const MethodToggle = ({ value, onChange }: MethodToggleProps) => (
   <div role="radiogroup" aria-label="Verification method" className="grid grid-cols-2 gap-2">
-    {OPTIONS.map(({ value: option, label, Icon }) => (
+    {OPTIONS.map(({ value: option, label, icon }) => (
       <button
         key={option}
         type="button"
@@ -22,13 +22,13 @@ export const MethodToggle = ({ value, onChange }: MethodToggleProps) => (
         aria-checked={value === option}
         onClick={() => onChange(option)}
         className={cn(
-          "flex items-center justify-center gap-2 rounded-lg border px-3 py-2.5 text-sm font-medium transition-colors",
+          "flex items-center justify-center h-9 gap-1 rounded-lg border px-3 text-xs font-medium tracking-[0.1px] transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring",
           value === option
-            ? "border-primary bg-primary/10 text-primary"
-            : "text-muted-foreground hover:bg-muted",
+            ? "border-primary-border bg-accent text-accent-foreground"
+            : "bg-background text-muted-foreground hover:text-foreground",
         )}
       >
-        <Icon className="size-4" />
+        <Icon name={icon} />
         {label}
       </button>
     ))}
