@@ -6,9 +6,8 @@ import { CredentialsForm } from "@/components/auth/credentials-form";
 import { OtpStep } from "@/components/auth/otp-step";
 import { ResendLine } from "@/components/auth/resend-line";
 import { OTP_LENGTH, type AuthMode, type AuthRequest } from "@/components/auth/types";
-import { Brand } from "@/components/layout/brand";
+import { PublicHeader } from "@/components/layout/public-header";
 import { Icon, type IconName } from "@/components/shared/icon";
-import { Pill } from "@/components/shared/pill";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useAuth } from "@/context/auth/use-auth";
 import { toastError } from "@/lib/errors";
@@ -79,10 +78,7 @@ const AuthPage = () => {
 
   return (
     <div className="flex min-h-svh flex-col">
-      <header className="flex flex-wrap items-center justify-between gap-2 border-b bg-card px-4 py-4 sm:px-8">
-        <Brand />
-        <Pill className="text-muted-foreground">Powered by the Allium SSO SDK</Pill>
-      </header>
+      <PublicHeader />
 
       <main className="flex flex-1 flex-col items-center justify-center gap-8 px-4 py-8 sm:px-8">
         <section className="w-full max-w-md space-y-6 rounded-xl border bg-card p-6 shadow-xs sm:p-12">

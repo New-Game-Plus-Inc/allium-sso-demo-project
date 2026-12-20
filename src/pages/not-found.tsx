@@ -1,18 +1,22 @@
 import { Link } from "react-router-dom";
+import { Icon } from "@/components/shared/icon";
+import { StatusPage } from "@/components/shared/status-page";
 import { Button } from "@/components/ui/button";
 import { paths } from "@/routes/paths";
 
 const NotFoundPage = () => (
-  <main className="grid min-h-svh place-items-center p-6 text-center">
-    <div className="space-y-4">
-      <p className="font-serif text-6xl font-bold">404</p>
-      <h1 className="font-serif text-2xl">Page not found</h1>
-      <p className="text-muted-foreground">The page you are looking for does not exist.</p>
-      <Button asChild>
-        <Link to={paths.home}>Go home</Link>
+  <StatusPage
+    label="Error 404"
+    title="Page not found"
+    description="The page you are looking for does not exist or has moved."
+    actions={
+      <Button asChild size="lg">
+        <Link to={paths.home}>
+          Go home <Icon name="arrow_forward" />
+        </Link>
       </Button>
-    </div>
-  </main>
+    }
+  />
 );
 
 export default NotFoundPage;
