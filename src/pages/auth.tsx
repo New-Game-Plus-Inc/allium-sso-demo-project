@@ -1,15 +1,14 @@
 import { useState } from "react";
-import { ArrowLeft } from "lucide-react";
 import { toast } from "sonner";
+import alliumMark from "@/assets/allium-mark.svg";
 import authEmblem from "@/assets/auth-emblem.svg";
 import { CredentialsForm } from "@/components/auth/credentials-form";
-import { LinkSentStep } from "@/components/auth/link-sent-step";
 import { OtpStep } from "@/components/auth/otp-step";
-import type { AuthMode, AuthRequest } from "@/components/auth/types";
+import { ResendLine } from "@/components/auth/resend-line";
+import { OTP_LENGTH, type AuthMode, type AuthRequest } from "@/components/auth/types";
 import { Brand } from "@/components/layout/brand";
 import { Icon, type IconName } from "@/components/shared/icon";
 import { Pill } from "@/components/shared/pill";
-import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useAuth } from "@/context/auth/use-auth";
 import { toastError } from "@/lib/errors";
@@ -19,8 +18,17 @@ const HEADLINE = "Your identity and your avatar, everywhere.";
 const COPY = {
   "sign-in": { title: HEADLINE, description: "Sign in to your Allium account." },
   "sign-up": { title: HEADLINE, description: "Create your Allium account." },
-  otp: { title: "Enter your code", description: "Check your inbox for the code." },
-  link: { title: "Check your inbox", description: "Your magic link is on its way." },
+};
+
+const SENT_TITLE = { otp: "Enter your code", "magic-link": "Check your inbox" };
+
+const SentTo = ({ request: { method, details } }: { request: AuthRequest }) => {
+  const email = <span className="font-medium text-foreground">{details.email}</span>;
+  return method === "otp" ? (
+    <>We sent a {OTP_LENGTH}-digit code to {email}.</>
+  ) : (
+    <>We sent a sign-in link to {email}. Open it on this device to continue.</>
+  );
 };
 
 const CAPABILITIES: { icon: IconName; text: string }[] = [
@@ -68,7 +76,6 @@ const AuthPage = () => {
     if (sent) void attempt(() => verifyOtp(sent.details.email, code));
   };
 
-  const copy = COPY[sent ? (sent.method === "otp" ? "otp" : "link") : mode];
 
   return (
     <div className="flex min-h-svh flex-col">
@@ -80,25 +87,38 @@ const AuthPage = () => {
       <main className="flex flex-1 flex-col items-center justify-center gap-8 px-4 py-8 sm:px-8">
         <section className="w-full max-w-md space-y-6 rounded-xl border bg-card p-6 shadow-xs sm:p-12">
           {sent && (
-            <Button variant="ghost" size="sm" className="-ml-2" disabled={pending} onClick={() => setSent(null)}>
-              <ArrowLeft /> Back
-            </Button>
+            <button
+              type="button"
+              disabled={pending}
+              onClick={() => setSent(null)}
+              className="mb-[1.9375rem] flex items-center gap-1 rounded-sm text-sm leading-4.5 font-medium tracking-[0.1px] text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50"
+            >
+              <Icon name="arrow_back" /> Back
+            </button>
           )}
 
           <div className="flex flex-col items-center gap-2 text-center">
-            <span className="grid size-12 place-items-center rounded-xl bg-foreground">
-              <img src={authEmblem} alt="" />
-            </span>
-            <h1 className="font-serif text-2xl tracking-[-0.25px] text-balance">{copy.title}</h1>
-            <p className="text-sm text-muted-foreground">{copy.description}</p>
+            {sent ? (
+              <span className="grid size-9.5 place-items-center rounded-sm bg-foreground">
+                <img src={alliumMark} alt="" className="w-[1.457rem]" />
+              </span>
+            ) : (
+              <span className="grid size-12 place-items-center rounded-xl bg-foreground">
+                <img src={authEmblem} alt="" />
+              </span>
+            )}
+            <h1 className="font-serif text-2xl tracking-[-0.25px] text-balance">
+              {sent ? SENT_TITLE[sent.method] : COPY[mode].title}
+            </h1>
+            <p className="max-w-full text-sm wrap-break-word text-muted-foreground">
+              {sent ? <SentTo request={sent} /> : COPY[mode].description}
+            </p>
           </div>
 
           {sent?.method === "otp" && (
-            <OtpStep email={sent.details.email} pending={pending} onVerify={verify} onResend={resend} />
+            <OtpStep pending={pending} onVerify={verify} />
           )}
-          {sent?.method === "magic-link" && (
-            <LinkSentStep email={sent.details.email} pending={pending} onResend={resend} />
-          )}
+          {sent && <ResendLine pending={pending} onResend={resend} />}
           {!sent && (
             <Tabs value={mode} onValueChange={(value) => setMode(value as AuthMode)} className="gap-6">
               <TabsList className="grid w-full grid-cols-2 rounded-full">
