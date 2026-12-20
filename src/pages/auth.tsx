@@ -95,9 +95,7 @@ const AuthPage = () => {
 
           <div className="flex flex-col items-center gap-2 text-center">
             {sent ? (
-              <span className="grid size-9.5 place-items-center rounded-sm bg-foreground">
-                <img src={alliumMark} alt="" className="w-[1.457rem]" />
-              </span>
+              <img src={alliumMark} alt="" className="w-9.5" />
             ) : (
               <span className="grid size-12 place-items-center rounded-xl bg-foreground">
                 <img src={authEmblem} alt="" />
