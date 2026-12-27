@@ -1,6 +1,10 @@
 {
   "APPLICATION_TYPE": "REACT",
   "envs": {
+    "NPM_TOKEN": {
+      "provider": "USER",
+      "isSecret": true
+    },
     "VITE_SSO_SDK_KEY": {
       "provider": "PAYMENT_SERVICE",
       "service": "AVATAR_SSO",
