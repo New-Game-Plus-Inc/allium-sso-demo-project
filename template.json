@@ -1,0 +1,23 @@
+{
+  "APPLICATION_TYPE": "REACT",
+  "envs": {
+    "VITE_SSO_SDK_KEY": {
+      "provider": "PAYMENT_SERVICE",
+      "service": "AVATAR_SSO",
+      "isSecret": true
+    },
+    "ASSETS_SDK_KEY": {
+      "provider": "PAYMENT_SERVICE",
+      "service": "ASSETS_MANAGER",
+      "isSecret": false
+    },
+    "DUMMY_SDK_KEY": {
+      "provider": "USER",
+      "isSecret": true
+    },
+    "DUMMY_SDK_KEY2": {
+      "provider": "USER",
+      "isSecret": false
+    }
+  }
+}
