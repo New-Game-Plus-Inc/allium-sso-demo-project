@@ -5,7 +5,7 @@ import type {
   MetaHumanPreview,
   MetaHumanSession,
   MetaHumanState,
-} from "@alliumcloud/avatar-sso-internal";
+} from "@/config/sso.config";
 import { toast } from "sonner";
 import sso from "@/config/sso.config";
 import { toastError } from "@/lib/errors";

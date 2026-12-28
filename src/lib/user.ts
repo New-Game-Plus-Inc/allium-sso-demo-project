@@ -1,4 +1,4 @@
-import type { Profile } from "@alliumcloud/avatar-sso-internal";
+import type { Profile } from "@/config/sso.config";
 
 export const getDisplayName = (user: Profile) =>
   user.displayName || [user.firstName, user.lastName].filter(Boolean).join(" ") || user.email;

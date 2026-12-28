@@ -1,4 +1,4 @@
-import type { MetaHumanPreview, MetaHumanState } from "@alliumcloud/avatar-sso-internal";
+import type { MetaHumanPreview, MetaHumanState } from "@/config/sso.config";
 import { Loader2, PencilRuler, Power, Unplug } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";

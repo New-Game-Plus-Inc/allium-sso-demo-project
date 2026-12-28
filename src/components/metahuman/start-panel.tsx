@@ -1,5 +1,5 @@
 import { useState } from "react";
-import type { AssetGender } from "@alliumcloud/avatar-sso-internal";
+import type { AssetGender } from "@/config/sso.config";
 import { Loader2 } from "lucide-react";
 import { Icon } from "@/components/shared/icon";
 import { Pill } from "@/components/shared/pill";

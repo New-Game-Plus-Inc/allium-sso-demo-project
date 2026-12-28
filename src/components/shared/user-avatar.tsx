@@ -1,4 +1,4 @@
-import type { Profile } from "@alliumcloud/avatar-sso-internal";
+import type { Profile } from "@/config/sso.config";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { getDisplayName, getInitials } from "@/lib/user";
 import { cn } from "@/lib/utils";

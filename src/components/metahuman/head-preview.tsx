@@ -1,5 +1,5 @@
 import "@google/model-viewer";
-import type { MetaHumanPreview } from "@alliumcloud/avatar-sso-internal";
+import type { MetaHumanPreview } from "@/config/sso.config";
 import { Box, MousePointer2, Orbit } from "lucide-react";
 
 export const HeadPreview = ({ preview }: { preview: MetaHumanPreview | null }) => (

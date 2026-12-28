@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
-import type { Body, ClothingMaterialType, ClothingType, Material, Skull } from "@alliumcloud/avatar-sso-internal";
+import type { Body, ClothingMaterialType, ClothingType, Material, Skull } from "@/config/sso.config";
 import { ImageOff, PersonStanding, ScanFace, type LucideIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";

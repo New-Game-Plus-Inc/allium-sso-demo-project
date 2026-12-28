@@ -1,4 +1,4 @@
-import type { UserPhoto } from "@alliumcloud/avatar-sso-internal";
+import type { UserPhoto } from "@/config/sso.config";
 import { Check, Scissors, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";

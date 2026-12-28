@@ -1,4 +1,4 @@
-import type { MetaHumanPhase, MetaHumanState } from "@alliumcloud/avatar-sso-internal";
+import type { MetaHumanPhase, MetaHumanState } from "@/config/sso.config";
 import { AlertCircle, CheckCircle2, Loader2 } from "lucide-react";
 import { Progress } from "@/components/ui/progress";
 import { cn } from "@/lib/utils";

@@ -1,4 +1,4 @@
-import type { AssetGender, Skull } from "@alliumcloud/avatar-sso-internal";
+import type { AssetGender, Skull } from "@/config/sso.config";
 import { PencilRuler } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { GenderSelect } from "./gender-select";

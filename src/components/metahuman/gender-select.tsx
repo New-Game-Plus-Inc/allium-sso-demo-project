@@ -1,4 +1,4 @@
-import type { AssetGender } from "@alliumcloud/avatar-sso-internal";
+import type { AssetGender } from "@/config/sso.config";
 import type { ComponentProps } from "react";
 import chevronDown from "@/assets/chevron-down.svg";
 import { cn } from "@/lib/utils";

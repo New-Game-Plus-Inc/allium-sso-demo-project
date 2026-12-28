@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import type { AssetGender, Skull, UserPhoto } from "@alliumcloud/avatar-sso-internal";
+import type { AssetGender, Skull, UserPhoto } from "@/config/sso.config";
 import sso from "@/config/sso.config";
 import { toastError } from "@/lib/errors";
 

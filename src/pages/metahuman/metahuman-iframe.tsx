@@ -1,4 +1,4 @@
-import type { FlameMetaHumanStatus } from "@alliumcloud/avatar-sso-internal";
+import type { FlameMetaHumanStatus } from "@/config/sso.config";
 import { AlertCircle, Loader2, RotateCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useAvatarPicker } from "@/hooks/use-avatar-picker";

@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from "react";
-import type { Actions, Profile } from "@alliumcloud/avatar-sso-internal";
+import type { Actions, Profile } from "@/config/sso.config";
 import sso from "@/config/sso.config";
 import { needsSignIn, toastError } from "@/lib/errors";
 import {

@@ -8,8 +8,7 @@ Every backend call goes through the SDK instance in `src/config/sso.config.ts`; 
 
 ```bash
 npm install
-npm run dev        # http://localhost:5173
-npm run dev:local  # use the SDK source in ../2. sso-sdk instead of the npm package
+npm run dev      # http://localhost:5173
 npm run build
 npm run lint
 ```

@@ -1,4 +1,4 @@
-import type { UserPhoto } from "@alliumcloud/avatar-sso-internal";
+import type { UserPhoto } from "@/config/sso.config";
 import { Icon, type IconName } from "@/components/shared/icon";
 
 const ANGLES: { label: string; icon: IconName }[] = [

@@ -1,4 +1,4 @@
-import { isAvatarSsoError } from "@alliumcloud/avatar-sso-internal";
+import { isAvatarSsoError } from "@/config/sso.config";
 import { toast } from "sonner";
 
 const FALLBACK = "Something went wrong. Please try again.";

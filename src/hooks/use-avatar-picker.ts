@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import type { FlameMetaHumanStatus } from "@alliumcloud/avatar-sso-internal";
+import type { FlameMetaHumanStatus } from "@/config/sso.config";
 import sso from "@/config/sso.config";
 import { getErrorMessage } from "@/lib/errors";
 

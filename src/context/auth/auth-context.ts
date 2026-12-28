@@ -3,7 +3,7 @@ import type {
   LocalRegisterPayload,
   Profile,
   UpdateProfilePayload,
-} from "@alliumcloud/avatar-sso-internal";
+} from "@/config/sso.config";
 
 export type AuthStatus = "loading" | "authenticated" | "unauthenticated";
 

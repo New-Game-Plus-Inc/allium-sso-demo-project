@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import type { Profile } from "@alliumcloud/avatar-sso-internal";
+import type { Profile } from "@/config/sso.config";
 import { Loader2 } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
