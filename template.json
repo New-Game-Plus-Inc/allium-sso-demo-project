@@ -6,12 +6,12 @@
       "service": "AVATAR_SSO",
       "isSecret": true
     },
-    "ASSETS_SDK_KEY": {
+    "CONTENT_DELIVERY_SDK_KEY": {
       "provider": "PAYMENT_SERVICE",
       "service": "CONTENT_DELIVERY",
       "isSecret": true
     },
-    "DEPLOYMENT_ENV": {
+    "NPM_TOKEN": {
       "provider": "USER",
       "isSecret": false
     }

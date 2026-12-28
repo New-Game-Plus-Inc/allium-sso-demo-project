@@ -1,7 +1,7 @@
-import SSO from "@alliumcloud/avatar-sso";
-
-// Import SDK types and helpers from this file, so the package name lives only here.
-export * from "@alliumcloud/avatar-sso";
+// import SSO from "@alliumcloud/avatar-sso";
+// export * from "@alliumcloud/avatar-sso";
+import SSO from "@alliumcloud/avatar-sso-internal";
+export * from "@alliumcloud/avatar-sso-internal";
 
 const sdkKey = import.meta.env.VITE_SSO_SDK_KEY;
 if (!sdkKey) throw new Error("VITE_SSO_SDK_KEY is not set");
