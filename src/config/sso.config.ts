@@ -14,8 +14,8 @@ const urls = {
 const serverUrl: string | undefined =
   urls[
     (import.meta.env.DEPLOYMENT_ENV as string)
-      .trim()
-      .toLowerCase() as keyof typeof urls
+      ?.trim()
+      ?.toLowerCase() as keyof typeof urls
   ];
 
 /** The only way this app talks to the backend. */
