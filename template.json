@@ -1,10 +1,6 @@
 {
   "APPLICATION_TYPE": "REACT",
   "envs": {
-    "NPM_TOKEN": {
-      "provider": "USER",
-      "isSecret": true
-    },
     "VITE_SSO_SDK_KEY": {
       "provider": "PAYMENT_SERVICE",
       "service": "AVATAR_SSO",
@@ -12,14 +8,10 @@
     },
     "ASSETS_SDK_KEY": {
       "provider": "PAYMENT_SERVICE",
-      "service": "ASSETS_MANAGER",
-      "isSecret": false
-    },
-    "DUMMY_SDK_KEY": {
-      "provider": "USER",
+      "service": "CONTENT_DELIVERY",
       "isSecret": true
     },
-    "DUMMY_SDK_KEY2": {
+    "DEPLOYMENT_ENV": {
       "provider": "USER",
       "isSecret": false
     }
