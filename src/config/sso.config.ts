@@ -7,8 +7,8 @@ const sdkKey = import.meta.env.VITE_SSO_SDK_KEY;
 if (!sdkKey) throw new Error("VITE_SSO_SDK_KEY is not set");
 
 const urls = {
-  dev: "https://api.dev.allium.cloud/sso",
-  test: "https://api.test.allium.cloud/sso",
+  dev: "https://api.dev.allium.cloud/sso/api/v1",
+  test: "https://api.test.allium.cloud/sso/api/v1",
 };
 
 const serverUrl: string | undefined =
