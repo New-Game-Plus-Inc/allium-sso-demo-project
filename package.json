@@ -11,7 +11,6 @@
   },
   "dependencies": {
     "@alliumcloud/avatar-sso": "^2.7.3",
-    "@alliumcloud/avatar-sso-internal": "^2.7.0-dev.7f21886",
     "@fontsource-variable/inter": "^5.3.1",
     "@google/model-viewer": "^4.1.0",
     "@tailwindcss/vite": "^4.3.5",
