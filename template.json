@@ -10,10 +10,6 @@
       "provider": "PAYMENT_SERVICE",
       "service": "CONTENT_DELIVERY",
       "isSecret": true
-    },
-    "NPM_TOKEN": {
-      "provider": "USER",
-      "isSecret": false
     }
   }
 }
