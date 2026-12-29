@@ -6,6 +6,8 @@ import { fileURLToPath } from "node:url";
 
 // https://vite.dev/config/
 export default defineConfig({
+  // The app is served from <domain>/avatar-sso; the router and redirects read this as BASE_URL.
+  base: "/avatar-sso/",
   plugins: [
     react(),
     babel({ presets: [reactCompilerPreset()] }),
