@@ -1,0 +1,13 @@
+{
+  "refId": "proj_proj_418597283",
+  "projectId": "cmy8fqkr9000009rcaq1xb1gq",
+  "appType": "REACT",
+  "ignores": [
+    "node_modules",
+    "dist",
+    "build"
+  ],
+  "applicationRoot": "./",
+  "envFile": "./.env.prod",
+  "ingress": "https://sso-demo-4aknke.sites.dev.allium.cloud"
+}
