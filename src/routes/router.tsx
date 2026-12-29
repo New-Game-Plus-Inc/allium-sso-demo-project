@@ -14,13 +14,19 @@ import {
   ProfilePage,
 } from "./lazy-pages";
 import { NoAuthGuard } from "./no-auth-guard";
-import { paths } from "./paths";
+import { basename, paths } from "./paths";
 
 const page = (Page: LazyExoticComponent<ComponentType>, fullScreen = false) => (
   <Suspense fallback={fullScreen ? <FullPageLoader /> : <PageLoader />}>
     <Page />
   </Suspense>
 );
+
+// The router only matches the base with its trailing slash, so add it to a bare /avatar-sso.
+if (window.location.pathname === basename) {
+  const { search, hash } = window.location;
+  window.history.replaceState(null, "", `${import.meta.env.BASE_URL}${search}${hash}`);
+}
 
 export const router = createBrowserRouter([
   {
@@ -47,4 +53,4 @@ export const router = createBrowserRouter([
       { path: "*", element: page(NotFoundPage, true) },
     ],
   },
-]);
+], { basename: import.meta.env.BASE_URL });

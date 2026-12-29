@@ -2,6 +2,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import type { Actions, Profile } from "@/config/sso.config";
 import sso from "@/config/sso.config";
 import { needsSignIn, toastError } from "@/lib/errors";
+import { basename, paths } from "@/routes/paths";
 import {
   AuthContext,
   type AuthContextValue,
@@ -10,7 +11,7 @@ import {
 } from "./auth-context";
 
 /** Where a magic link brings the user back to; exchange() finishes the sign-in there. */
-const MAGIC_LINK_REDIRECT = `${window.location.origin}/auth`;
+const MAGIC_LINK_REDIRECT = `${window.location.origin}${basename}${paths.auth}`;
 
 const verification = (method: SignInMethod) =>
   method === "otp"
