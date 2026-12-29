@@ -3,7 +3,7 @@ import { Icon } from "@/components/shared/icon";
 import { StatusPage } from "@/components/shared/status-page";
 import { Button } from "@/components/ui/button";
 import { getErrorMessage } from "@/lib/errors";
-import { paths } from "@/routes/paths";
+import { basename, paths } from "@/routes/paths";
 
 /** Shown when a page throws while rendering or its chunk fails to load. */
 const RouteErrorPage = () => {
@@ -29,7 +29,7 @@ const RouteErrorPage = () => {
           </Button>
           {/* a full page load, so nothing from the failed page is kept */}
           <Button asChild size="lg" variant="outline">
-            <a href={paths.home}>Go home</a>
+            <a href={`${basename}${paths.home}`}>Go home</a>
           </Button>
         </>
       }

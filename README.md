@@ -8,14 +8,16 @@ Every backend call goes through the SDK instance in `src/config/sso.config.ts`; 
 
 ```bash
 npm install
-npm run dev      # http://localhost:5173
+npm run dev      # http://localhost:5173/avatar-sso/
 npm run build
 npm run lint
 ```
 
-`.env` needs `VITE_SSO_SDK_KEY`. For magic-link sign-in, `<origin>/auth` must be an allowed redirect for that key.
+`.env` needs `VITE_SSO_SDK_KEY`. For magic-link sign-in, `<origin>/avatar-sso/auth` must be an allowed redirect for that key.
 
 ## Pages
+
+The app is served under `/avatar-sso` (`base` in `vite.config.ts`); the routes below are relative to it. The host must serve `index.html` for any `/avatar-sso/*` path that is not a file.
 
 | Route | Access | What it shows |
 | --- | --- | --- |
